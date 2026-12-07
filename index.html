@@ -74,14 +74,22 @@
     margin-left: 20px;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: color 0.3s;
+    transition: all 0.3s;
   }
   nav .links a:hover { color: var(--primary); }
-  nav .btn-nav {
-    background: var(--primary);
+  nav .links a.btn-nav {
+    background: linear-gradient(135deg, #1da69e 0%, #157a75 100%);
     color: #fff !important;
-    padding: 6px 16px;
-    border-radius: 20px;
+    padding: 7px 18px;
+    border-radius: 24px;
+    font-weight: 700;
+    border: 2px solid #e9c46a;
+    box-shadow: 0 3px 10px rgba(29, 166, 158, 0.25);
+  }
+  nav .links a.btn-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(29, 166, 158, 0.4);
+    background: linear-gradient(135deg, #22b8af 0%, #188c86 100%);
   }
 
   /* ===== 頂部橫幅 ===== */
@@ -395,14 +403,44 @@
   .faq-item .answer a { color: var(--primary); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--primary); }
   .faq-item .answer a:hover { color: var(--primary-dark); }
 
-  /* ===== 聯絡我們 ===== */
-  .contact-box {
-    background: linear-gradient(135deg, #f7fcfb 0%, #eef9f8 100%);
-    border: 1px solid var(--primary-light);
-    border-left: 5px solid var(--primary);
-    border-radius: 16px;
-    padding: 28px 32px;
+  /* ===== 懸浮聯絡我們窗口 ===== */
+  .floating-contact {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .contact-popup {
+    width: 340px;
+    max-width: calc(100vw - 36px);
+    background: #ffffff;
+    border: 1px solid rgba(29, 166, 158, 0.25);
+    border-top: 5px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 14px 40px rgba(21, 122, 117, 0.22);
+    margin-bottom: 12px;
     text-align: left;
+    display: none;
+    animation: popUp 0.25s ease-out;
+  }
+  .contact-popup.open {
+    display: block;
+  }
+  @keyframes popUp {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--primary-light);
   }
   .contact-badge {
     display: inline-flex;
@@ -414,46 +452,97 @@
     font-weight: 700;
     padding: 4px 12px;
     border-radius: 20px;
-    margin-bottom: 18px;
+  }
+  .popup-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .popup-close:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
   }
   .contact-item {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-    font-size: 1.05rem;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    line-height: 1.5;
     text-align: left;
   }
   .contact-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: #fff;
+    width: 26px;
+    height: 26px;
+    background: #f7fcfb;
     border: 1px solid var(--primary-light);
     color: var(--primary-dark);
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: 1px;
   }
-  .contact-box a {
+  .contact-popup a {
     color: var(--primary);
     text-decoration: none;
     font-weight: 700;
     border-bottom: 1px dashed rgba(29, 166, 158, 0.5);
+    word-break: break-all;
   }
-  .contact-box a:hover { color: var(--primary-dark); }
+  .contact-popup a:hover { color: var(--primary-dark); }
   .contact-tip {
-    margin-top: 20px;
-    padding: 12px 16px;
-    background: rgba(233, 196, 106, 0.16);
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: rgba(233, 196, 106, 0.18);
     border-left: 3px solid var(--accent);
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
     color: var(--text-dark);
     text-align: left;
+  }
+  .contact-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #157a75 0%, #1da69e 100%);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(21, 122, 117, 0.35);
+    transition: all 0.25s ease;
+  }
+  .contact-toggle-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(21, 122, 117, 0.45);
+  }
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.7);
+    animation: pulseRing 2s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.8); }
+    70% { box-shadow: 0 0 0 8px rgba(233, 196, 106, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0); }
   }
 
   /* ===== 報名 ===== */
@@ -480,7 +569,7 @@
   .qr-wrap .hint a:hover { color: var(--primary-dark); }
 
   /* ===== 底部 ===== */
-  footer { text-align: center; padding: 40px 20px 60px; color: var(--text-light); font-size: 0.9rem; }
+  footer { text-align: center; padding: 40px 20px 90px; color: var(--text-light); font-size: 0.9rem; }
   footer a { color: var(--primary); text-decoration: none; }
 
   /* ===== 手機優化 ===== */
@@ -510,7 +599,8 @@
     .poster { border-radius: 12px; margin: 10px auto 16px; }
     .cond-illustration { margin-top: 20px; border-radius: 10px; }
     .time-list li { font-size: 0.95rem; }
-    .contact-box { padding: 22px 20px; }
+    .floating-contact { right: 14px; bottom: 14px; }
+    .contact-toggle-btn { padding: 10px 18px; font-size: 0.95rem; }
   }
 </style>
 </head>
@@ -528,9 +618,9 @@
     <a href="#steps">參與步驟</a>
     <a href="#eligibility">參與條件</a>
     <a href="#reward">獎勵</a>
-    <a href="#signup">立即報名</a>
+    <a href="#signup" class="btn-nav">立即報名</a>
     <a href="#faq">常見問題</a>
-    <a href="#contact">聯絡我們</a>
+    <a href="javascript:void(0)" onclick="openContactPopup()">聯絡我們</a>
   </div>
 </nav>
 
@@ -604,7 +694,7 @@
       <h3>連續 14 天簡短定時網上問卷</h3>
       <p>連續 2 星期（14 天），每天填寫 5 份簡短定時網上問卷，每份約 2-3 分鐘（共 70 份）。發送時間如下：</p>
       <ul class="time-list">
-        <li><strong>早上 10:00</strong> — 第一次問卷</li>
+        <li><strong>朝早 10:00</strong> — 第一次問卷</li>
         <li><strong>中午 12:30</strong> — 第二次問卷</li>
         <li><strong>下午 3:00</strong> — 第三次問卷</li>
         <li><strong>下午 5:30</strong> — 第四次問卷</li>
@@ -758,7 +848,7 @@
   <section id="faq">
     <h2>六、常見問題</h2>
     <p style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 24px;">
-      以下是參與者最常詢問的問題，如有其他疑問可聯絡研究團隊。
+      以下是參與者最常詢問的問題，如有其他疑問可隨時點擊右下角「聯絡我們」。
     </p>
 
     <details class="faq-item" open>
@@ -823,35 +913,53 @@
 
   </section>
 
-  <!-- 7. 聯絡我們 -->
-  <section id="contact">
-    <h2>七、聯絡我們</h2>
-    <div class="contact-box">
-      <div class="contact-badge">✦ 研究團隊支援資訊</div>
-      <div class="contact-item">
-        <span class="contact-icon">☎</span>
-        <div><strong>電話：</strong> <a href="tel:+85368804495">+853 6880 4495</a></div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-icon">✉</span>
-        <div><strong>電郵：</strong> <a href="mailto:maklabstudies@gmail.com">maklabstudies@gmail.com</a></div>
-      </div>
-      <div class="contact-item" style="margin-bottom: 0;">
-        <span class="contact-icon">◷</span>
-        <div><strong>聯絡時間：</strong> 星期一至六，早上 10:00 至 晚上 10:00（公眾假期除外）</div>
-      </div>
-      <div class="contact-tip">
-        💡 <strong>貼心提示：</strong>您可以在任何時間發送電郵給我們，我們看到後會盡快回覆（通常於 1 個工作日內）。
-      </div>
-    </div>
-  </section>
+</div>
 
+<!-- 右下角常駐／可彈出聯絡我們窗口 -->
+<div class="floating-contact" id="contact">
+  <div class="contact-popup" id="contactPopup" role="dialog" aria-label="聯絡我們">
+    <div class="popup-header">
+      <span class="contact-badge">✦ 研究團隊支援資訊</span>
+      <button type="button" class="popup-close" onclick="toggleContactPopup()" aria-label="關閉聯絡視窗">×</button>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">☎</span>
+      <div><strong>電話：</strong> <a href="tel:+85368804495">+853 6880 4495</a></div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">✉</span>
+      <div><strong>電郵：</strong> <a href="mailto:maklabstudies@gmail.com">maklabstudies@gmail.com</a></div>
+    </div>
+    <div class="contact-item" style="margin-bottom: 0;">
+      <span class="contact-icon">◷</span>
+      <div><strong>聯絡時間：</strong> 星期一至六，朝早 10:00 至 晚上 10:00（公眾假期除外）</div>
+    </div>
+    <div class="contact-tip">
+      💡 <strong>貼心提示：</strong>您可以在任何時間發送電郵給我們，我們看到後會盡快回覆（通常於 1 個工作日內）。
+    </div>
+  </div>
+
+  <button type="button" class="contact-toggle-btn" onclick="toggleContactPopup()">
+    <span class="pulse-dot"></span>
+    <span>💬 聯絡我們</span>
+  </button>
 </div>
 
 <footer>
   © 2026 MOMENT 生活點滴與心理健康研究 ｜ 研究單位：澳門大學社會科學學院心理學系 ｜ 合作單位：婦聯心理治療中心<br>
   聯絡電郵：maklabstudies@gmail.com ｜ 聯絡電話：+853 6880 4495
 </footer>
+
+<script>
+  function toggleContactPopup() {
+    const popup = document.getElementById('contactPopup');
+    popup.classList.toggle('open');
+  }
+  function openContactPopup() {
+    const popup = document.getElementById('contactPopup');
+    popup.classList.add('open');
+  }
+</script>
 
 </body>
 </html>
